@@ -1,0 +1,26 @@
+package com.example.expensetracker.model;
+
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+@Data
+@NoArgsConstructor
+@Document(collection = "incomes")
+public class Income {
+    @Id
+    private String id;
+
+    private String description;
+    private BigDecimal amount;
+    private LocalDate date;
+    private String category;
+    private String userId;
+
+    private LocalDate createdAt;
+    private LocalDate updatedAt;
+}
